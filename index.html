@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="author" content="Jean-Claude Lugo, formateur et développeur web chez MODE 83">
+    <meta name="description" content="Checklist d'évaluation pour le Titre Professionnel Développeur Web et Web Mobile - CCP1 & CCP2">
+    <meta name="keywords" content="checklist, évaluation, jury, développeur web, développeur web mobile, titre professionnel, CCP1, CCP2, HTML5, CSS3, JavaScript, PHP, PDO, MySQL">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+
+    <link rel="icon" href="favicon.png" type="image/x-icon">
+
+    <title>Checklist jury - Titre professionnel Développeur Web et Web Mobile</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- jsPDF pour génération PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* ========================================
+           VARIABLES CSS
+        ======================================== */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1e40af;
+            --success-green: #10b981;
+            --warning-yellow: #f59e0b;
+            --error-red: #ef4444;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f97316;
+        }
+        
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: var(--text-dark);
+        }
+        
+        /* ========================================
+           CONTAINER PRINCIPAL
+        ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+        
+        /* ========================================
+           HEADER
+        ======================================== */
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+        
+        .header .subtitle {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        /* ========================================
+           SECTIONS
+        ======================================== */
+        .section {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* ========================================
+           FORMULAIRE - INFORMATIONS
+        ======================================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group label i {
+            color: var(--primary-blue);
+            font-size: 0.875rem;
+        }
+        
+        .form-group input {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            background: var(--bg-white);
+            
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            
+        }
+
+    
+        
+        /* ========================================
+           QUESTIONS CHECKLIST
+        ======================================== */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .question-item {
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+        
+        .question-item:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .question-item.checked {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--success-green);
+        }
+        
+        /* Case à cocher réelle */
+        .question-checkbox {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: var(--success-green);
+            transform: scale(1.5);
+        }
+        
+        .question-content {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-blue);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            min-width: 45px;
+            height: 26px;
+            padding: 0 0.6rem;
+            border-radius: 8px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.7;
+            flex: 1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .question-text:hover {
+            color: var(--primary-blue);
+        }
+        
+        .question-item.checked .question-text {
+            color: var(--success-green);
+            font-weight: 600;
+        }
+        
+        /* ========================================
+           CATÉGORIES DE QUESTIONS
+        ======================================== */
+        .category-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .category-title i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+        
+        /* CCP Badge */
+        .ccp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-left: auto;
+        }
+        
+        .ccp-badge.ccp1 {
+            color: var(--text-dark);
+            border: 2px solid var(--accent-purple);
+        }
+        
+        .ccp-badge.ccp2 {
+            color: var(--text-dark);
+            border: 2px solid var(--accent-orange);
+        }
+        
+        /* ========================================
+           RÉSULTATS
+        ======================================== */
+        .results-container {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .result-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-gray);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+        
+        .result-value.percentage {
+            color: var(--primary-blue);
+        }
+        
+        .appreciation-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .appreciation-box.excellent {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .appreciation-box.bien {
+            border-color: var(--primary-blue);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .appreciation-box.insuffisant {
+            border-color: var(--warning-yellow);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        
+        .appreciation-box.non-acquis {
+            border-color: var(--error-red);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .appreciation-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .appreciation-box.excellent .appreciation-title {
+            color: var(--success-green);
+        }
+        
+        .appreciation-box.bien .appreciation-title {
+            color: var(--primary-blue);
+        }
+        
+        .appreciation-box.insuffisant .appreciation-title {
+            color: var(--warning-yellow);
+        }
+        
+        .appreciation-box.non-acquis .appreciation-title {
+            color: var(--error-red);
+        }
+        
+        .appreciation-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+            line-height: 1.7;
+            text-align: left;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+        }
+        
+        /* ========================================
+           NOUVEAU : DÉTAIL DES QUESTIONS
+        ======================================== */
+        .questions-detail-box {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .detail-title.acquired {
+            color: var(--success-green);
+        }
+        
+        .detail-title.remaining {
+            color: var(--error-red);
+        }
+        
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .detail-list li {
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        .detail-list.acquired li {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 3px solid var(--success-green);
+            color: var(--text-dark);
+        }
+        
+        .detail-list.remaining li {
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 3px solid var(--error-red);
+            color: var(--text-dark);
+        }
+        
+        .toggle-detail-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .toggle-detail-btn:hover {
+            background: var(--primary-blue-dark);
+        }
+        
+        .detail-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .detail-content.show {
+            max-height: 3000px;
+        }
+        
+        /* ========================================
+           PROGRESS BAR
+        ======================================== */
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 50px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--success-green) 100%);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        /* ========================================
+           BOUTONS
+        ======================================== */
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+        
+        .btn i {
+            font-size: 1.25rem;
+        }
+        
+        /* ========================================
+           ACTIONS RAPIDES
+        ======================================== */
+        .quick-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-light);
+            background: white;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quick-btn:hover {
+            border-color: var(--primary-blue);
+            background: var(--bg-light);
+        }
+        
+        .quick-btn i {
+            font-size: 0.875rem;
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            
+            .header {
+                padding: 2rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result-value {
+                font-size: 2rem;
+            }
+            
+            .question-item {
+                padding: 0.875rem 1rem;
+                gap: 0.75rem;
+            }
+            
+            .question-checkbox {
+                transform: scale(1.2);
+            }
+            
+            .question-text {
+                font-size: 0.875rem;
+            }
+            
+            .quick-actions {
+                justify-content: center;
+            }
+        }
+        
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .question-item {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .result-card:hover .result-value {
+            animation: pulse 0.5s ease;
+        }
+        
+        /* ========================================
+           UTILITAIRES
+        ======================================== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 1rem;
+        }
+        
+        .text-muted {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+        
+        /* ========================================
+           PRINT STYLES
+        ======================================== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .btn-container,
+            .quick-actions {
+                display: none;
+            }
+        }
+        /* ============================================================
+   🌈 SCROLLBAR NÉON ANIMÉE (GOOGLE CHROME UNIQUEMENT)
+   Utilise toutes les couleurs de votre page
+   Dégradé + animation pulse + effet néon
+   ============================================================ */
+
+/* Largeur de la scrollbar */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+/* Arrière-plan de la piste (track) */
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(3px);
+}
+
+/* Animation du dégradé du pouce (thumb) */
+@keyframes neonScroll {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 8px #8b5cf6, 0 0 15px #2563eb;
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 12px #10b981, 0 0 20px #2563eb;
+    }
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 8px #8b5cf6, 0 0 15px #2563eb;
+    }
+}
+
+/* Pouce (thumb) – cœur de l’effet */
+::-webkit-scrollbar-thumb {
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6, /* violet */
+        #2563eb, /* bleu */
+        #0ea5e9, /* cyan */
+        #10b981  /* vert */
+    );
+    background-size: 300% 300%;
+    animation: neonScroll 4s ease infinite;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Au survol : intensifier l’effet néon */
+::-webkit-scrollbar-thumb:hover {
+    background-size: 400% 400%;
+    animation-duration: 2.5s;
+    box-shadow: 0 0 20px #0ea5e9, 0 0 35px #2563eb;
+}
+
+/* ============================================================
+   ⬆️ BOUTON RETOUR EN HAUT – VERSION NÉON ANIMÉE
+   Palette : Violet / Bleu / Cyan / Vert
+   Compatible Google Chrome (webkit)
+   ============================================================ */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #2563eb, #0ea5e9, #10b981);
+    background-size: 300% 300%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease-in-out;
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 1.4rem;
+}
+
+/* Animation du dégradé néon */
+@keyframes neonGlowBtn {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 10px #8b5cf6, 0 0 18px #2563eb;
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 18px #0ea5e9, 0 0 30px #10b981;
+    }
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 10px #8b5cf6, 0 0 18px #2563eb;
+    }
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    animation: neonGlowBtn 4s infinite ease;
+}
+
+#backToTop:hover {
+    transform: scale(1.15);
+    animation-duration: 2.5s;
+}
+
+label[for="jury1"] ,
+label[for="jury2"] ,
+label[for="jury3"] ,
+label[for="dateEval"] ,
+label[for="candidatNom"] ,
+label[for="candidatStructure"]  {
+    
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- ========================================
+             HEADER
+        ======================================== -->
+        <div class="header">
+            <h1><i class="fas fa-code"></i> Checklist d'évaluation Jury</h1>
+            <p>Titre professionnel - Développeur Web et Web Mobile</p>
+            <div class="subtitle">
+                <i class="fas fa-graduation-cap"></i> CCP1 : Développement Front-end  •  CCP2 : Développement Back-end PHP/PDO
+            </div>
+            <div class="badge">
+                <i class="fas fa-list-check"></i> 30 Questions d'évaluation
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECTION 1 : INFORMATIONS JURY
+        ======================================== -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Informations à compléter par les membres du jury
+            </h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="jury1">
+                        <i class="fas fa-user"></i>
+                        Membre du jury n°1
+                    </label>
+                    <input type="text" id="jury1" placeholder="Prénom et nom" aria-label="Prénom et nom du membre du jury">
+                </div>
+                <div class="form-group">
+                    <label for="jury2">
+                        <i class="fas fa-user"></i>
+                        Membre du jury n°2
+                    </label>
+                    <input type="text" id="jury2" placeholder="Prénom et nom" aria-label="Prénom et nom du membre du jury">
+                </div>
+                <div class="form-group">
+                    <label for="jury3">
+                        <i class="fas fa-user"></i>
+                        Membre du jury n°3 (optionnel)
+                    </label>
+                    <input type="text" id="jury3" placeholder="Prénom et nom" aria-label="Prénom et nom du membre du jury">
+                </div>
+                <div class="form-group">
+                    <label for="dateEval">
+                        <i class="fas fa-calendar"></i>
+                        Date de l'évaluation
+                    </label>
+                    <input type="date" id="dateEval">
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECTION 2 : INFORMATIONS CANDIDAT
+        ======================================== -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-user-graduate"></i>
+                Informations concernant le candidat
+            </h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="candidatNom">
+                        <i class="fas fa-id-card"></i>
+                        Nom complet du candidat
+                    </label>
+                    <input type="text" id="candidatNom" placeholder="Prénom et nom" aria-label="Prénom et nom du candidat">
+                </div>
+                <div class="form-group">
+                    <label for="candidatStructure">
+                        <i class="fas fa-building"></i>
+                        Centre de formation
+                    </label>
+                    <input type="text" id="candidatStructure" placeholder="Nom du centre de formation" aria-label="Centre de formation du candidat">
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECTION 3 : QUESTIONS - CHECKLIST
+        ======================================== -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-tasks"></i>
+                Grille d'évaluation complète
+            </h2>
+            <p class="section-subtitle">
+                <i class="fas fa-info-circle"></i> 
+                Cliquez sur chaque question pour valider les compétences du candidat
+            </p>
+            
+            <!-- Actions rapides -->
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="cocherTout()" title="Cliquez ici pour cocher directement toutes les cases" aria-label="Bouton pour cocher toutes les cases">
+                    <i class="fas fa-check-double"></i> Tout cocher
+                </button>
+                <button class="quick-btn" onclick="decocherTout()" title="Cliquez ici pour décocher toutes les cases" aria-label="Bouton pour décocher toutes les cases">
+                    <i class="fas fa-times"></i> Tout décocher
+                </button>
+                <button class="quick-btn" onclick="inverserSelection()" title="Cliquez ici pour inverser la sélection des cases" aria-label="Bouton pour inverser la sélection des cases">
+                    <i class="fas fa-exchange-alt"></i> Inverser
+                </button>
+            </div>
+            
+            <div id="questionsContainer" style="background: #f9fafb; padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+                <!-- Les questions seront générées dynamiquement par JavaScript -->
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECTION 4 : RÉSULTATS
+        ======================================== -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Résultats de l'évaluation
+            </h2>
+            
+            <div class="results-container">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-label">Points obtenus</div>
+                        <div class="result-value" id="pointsObtenus">0</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Total des points</div>
+                        <div class="result-value" id="pointsTotal">30</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Taux de réussite</div>
+                        <div class="result-value percentage" id="pourcentage">0%</div>
+                    </div>
+                </div>
+                
+                <div class="appreciation-box" id="appreciationBox">
+                    <div class="appreciation-title" id="appreciationTitle">
+                        En attente d'évaluation
+                    </div>
+                    <div class="appreciation-text" id="appreciationText">
+                        Veuillez cocher les réponses pour obtenir une appréciation détaillée
+                    </div>
+                </div>
+                
+                <!-- NOUVEAU : Détail des questions acquises/non acquises -->
+                <div class="questions-detail-box">
+                    <button class="toggle-detail-btn" onclick="toggleDetailView()">
+                        <i class="fas fa-list-ul"></i>
+                        <span id="toggleDetailText">Afficher le détail des questions</span>
+                    </button>
+                    <div class="detail-content" id="detailContent">
+                        <div class="detail-section">
+                            <h3 class="detail-title acquired">
+                                <i class="fas fa-check-circle"></i>
+                                Compétences acquises (<span id="acquiredCount">0</span>)
+                            </h3>
+                            <ul class="detail-list acquired" id="acquiredList">
+                                <li>Aucune compétence validée pour le moment</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h3 class="detail-title remaining">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Compétences à acquérir (<span id="remainingCount">30</span>)
+                            </h3>
+                            <ul class="detail-list remaining" id="remainingList">
+                                <li>Toutes les compétences restent à valider</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECTION 5 : ACTIONS
+        ======================================== -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-file-download"></i>
+                Génération du résultat final
+            </h2>
+            <p class="text-muted text-center" style="margin-bottom: 1.5rem;">
+                Téléchargez un fichier PDF professionnel avec tous les détails de l'évaluation
+            </p>
+            
+            <div class="btn-container">
+                <button class="btn btn-primary" onclick="genererPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    Télécharger le PDF des résultats obtenus
+                </button>
+                <button class="btn btn-success" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    Imprimer
+                </button>
+                <button class="btn btn-secondary" onclick="reinitialiser()">
+                    <i class="fas fa-redo"></i>
+                    Réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour haut de page -->
+    <div id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ========================================
+        // DONNÉES : LISTE COMPLÈTE DES QUESTIONS
+        // ========================================
+        const questionsData = [
+            {
+                category: "CCP1 - HTML5 & Structure",
+                ccp: "ccp1",
+                questions: [
+                    "Expliquez la structure de base d'une page HTML5 et l'importance des balises sémantiques",
+                    "Quelle est la différence entre les balises div, section, article et aside ?",
+                    "Comment assurez-vous l'accessibilité de vos pages web (ARIA, attributs alt, etc.) ?",
+                    "Expliquez le concept de formulaire HTML5 et les nouveaux types d'input (email, date, range...)"
+                ]
+            },
+            {
+                category: "CCP1 - CSS3 & Responsive Design",
+                ccp: "ccp1",
+                questions: [
+                    "Expliquez les différences entre display: block, inline, inline-block et flex",
+                    "Comment créez-vous un design responsive ? Parlez-nous de Flexbox et CSS Grid",
+                    "Qu'est-ce que le principe Mobile First et pourquoi est-il important ?",
+                    "Comment gérez-vous les animations CSS3 (transitions, animations, transforms) ?",
+                    "Expliquez le concept de CSS Variables et leur utilisation pratique"
+                ]
+            },
+            {
+                category: "CCP1 - JavaScript & DOM",
+                ccp: "ccp1",
+                questions: [
+                    "Expliquez la différence entre var, let et const en JavaScript",
+                    "Comment manipulez-vous le DOM ? (querySelector, addEventListener, createElement...)",
+                    "Qu'est-ce que le principe d'événements (event bubbling, delegation) ?",
+                    "Expliquez le concept de fonction asynchrone (async/await, Promises)",
+                    "Comment gérez-vous les appels API avec fetch() ou XMLHttpRequest ?"
+                ]
+            },
+            {
+                category: "CCP1 - Frameworks & Outils Front-end",
+                ccp: "ccp1",
+                questions: [
+                    "Avez-vous utilisé des frameworks CSS (Bootstrap, Tailwind) ? Expliquez leur intérêt",
+                    "Connaissez-vous des librairies JavaScript (jQuery, Alpine.js) ? Dans quel contexte ?",
+                    "Comment gérez-vous le stockage de données côté client (localStorage, sessionStorage) ?",
+                    "Quelles sont vos pratiques pour optimiser les performances front-end ?"
+                ]
+            },
+            {
+                category: "CCP2 - PHP Fondamentaux",
+                ccp: "ccp2",
+                questions: [
+                    "Expliquez les différences entre GET et POST en PHP",
+                    "Comment gérez-vous les sessions et les cookies en PHP ?",
+                    "Qu'est-ce que la superglobale $_SERVER et à quoi sert-elle ?",
+                    "Comment sécurisez-vous vos formulaires contre les injections XSS et CSRF ?"
+                ]
+            },
+            {
+                category: "CCP2 - PHP PDO & Base de données",
+                ccp: "ccp2",
+                questions: [
+                    "Qu'est-ce que PDO et quels sont ses avantages par rapport à mysqli ?",
+                    "Comment créez-vous une connexion PDO sécurisée à une base de données MySQL ?",
+                    "Expliquez le concept de requêtes préparées et leur importance pour la sécurité",
+                    "Comment effectuez-vous des opérations CRUD (Create, Read, Update, Delete) avec PDO ?",
+                    "Quelle est la différence entre fetch(), fetchAll() et fetchColumn() ?",
+                    "Comment gérez-vous les erreurs et exceptions avec PDO ?"
+                ]
+            },
+            {
+                category: "CCP2 - Architecture & Sécurité",
+                ccp: "ccp2",
+                questions: [
+                    "Expliquez le pattern MVC (Model-View-Controller) et son utilité",
+                    "Comment protégez-vous votre application contre les injections SQL ?",
+                    "Qu'est-ce que le hachage de mots de passe ? (password_hash, password_verify)",
+                    "Comment implémentez-vous un système d'authentification sécurisé ?",
+                    "Quelles sont les bonnes pratiques pour gérer les fichiers de configuration sensibles ?"
+                ]
+            }
+        ];
+        
+        // ========================================
+        // VARIABLES GLOBALES
+        // ========================================
+        let checkedQuestions = new Set();
+        let totalQuestions = 0;
+        let detailViewOpen = false;
+        
+        // ========================================
+        // INITIALISATION
+        // ========================================
+        window.addEventListener('DOMContentLoaded', function() {
+            genererQuestions();
+            mettreAJourDate();
+            calculerResultats();
+        });
+        
+        // ========================================
+        // FONCTION : GÉNÉRER LES QUESTIONS
+        // ========================================
+        function genererQuestions() {
+            const container = document.getElementById('questionsContainer');
+            
+            if (!container) {
+                console.error('Container questionsContainer non trouvé !');
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            let questionIndex = 0;
+            
+            console.log('Génération de', questionsData.length, 'catégories de questions');
+            
+            questionsData.forEach((categoryData, categoryIndex) => {
+                // Créer la section de catégorie
+                const categorySection = document.createElement('div');
+                categorySection.className = 'category-section';
+                
+                // Titre de la catégorie
+                const categoryTitle = document.createElement('div');
+                categoryTitle.className = 'category-title';
+                categoryTitle.innerHTML = `
+                    <i class="fas fa-folder-open"></i>
+                    <span>${categoryData.category}</span>
+                    <span class="ccp-badge ${categoryData.ccp}">${categoryData.ccp.toUpperCase()}</span>
+                `;
+                categorySection.appendChild(categoryTitle);
+                
+                // Liste des questions
+                const questionsList = document.createElement('div');
+                questionsList.className = 'questions-list';
+                
+                categoryData.questions.forEach((question) => {
+                    const questionItem = document.createElement('div');
+                    questionItem.className = 'question-item';
+                    questionItem.id = `question-${questionIndex}`;
+                    
+                    questionItem.innerHTML = `
+                        <input 
+                            type="checkbox" 
+                            class="question-checkbox" 
+                            id="checkbox-${questionIndex}"
+                            onchange="toggleQuestion(${questionIndex})"
+                        >
+                        <div class="question-content">
+                            <span class="question-number">Q${questionIndex + 1}</span>
+                            <label for="checkbox-${questionIndex}" class="question-text">${question}</label>
+                        </div>
+                    `;
+                    
+                    questionsList.appendChild(questionItem);
+                    questionIndex++;
+                });
+                
+                categorySection.appendChild(questionsList);
+                container.appendChild(categorySection);
+            });
+            
+            totalQuestions = questionIndex;
+            document.getElementById('pointsTotal').textContent = totalQuestions;
+            
+            console.log('✓ Questions générées avec succès:', totalQuestions, 'questions au total');
+        }
+        
+        // ========================================
+        // FONCTION : TOGGLE QUESTION
+        // ========================================
+        function toggleQuestion(index) {
+            const questionItem = document.getElementById(`question-${index}`);
+            const checkbox = document.getElementById(`checkbox-${index}`);
+            
+            if (checkbox.checked) {
+                checkedQuestions.add(index);
+                questionItem.classList.add('checked');
+            } else {
+                checkedQuestions.delete(index);
+                questionItem.classList.remove('checked');
+            }
+            
+            calculerResultats();
+        }
+        
+        // ========================================
+        // FONCTION : CALCULER LES RÉSULTATS (AMÉLIORÉE)
+        // ========================================
+        function calculerResultats() {
+            const pointsObtenus = checkedQuestions.size;
+            const pointsTotal = totalQuestions;
+            const pourcentage = Math.round((pointsObtenus / pointsTotal) * 100);
+            
+            // Mise à jour affichage
+            document.getElementById('pointsObtenus').textContent = pointsObtenus;
+            document.getElementById('pointsTotal').textContent = pointsTotal;
+            document.getElementById('pourcentage').textContent = pourcentage + '%';
+            
+            // Mise à jour barre de progression
+            document.getElementById('progressBar').style.width = pourcentage + '%';
+            
+            // Déterminer l'appréciation avec texte détaillé
+            let appreciation, classe, texte;
+            
+            if (pourcentage >= 90) {
+                appreciation = "Excellent";
+                classe = "excellent";
+                texte = `Le candidat démontre une maîtrise exceptionnelle du développement web avec ${pointsObtenus} compétences validées sur ${pointsTotal}. Il possède une compréhension approfondie du développement front-end (HTML5, CSS3, JavaScript) et back-end (PHP, PDO, architecture MVC). Sa maîtrise des bonnes pratiques de sécurité, de l'optimisation des performances et des patterns de développement témoigne d'une expertise remarquable. Le candidat est pleinement capable de concevoir et développer des applications web complètes, sécurisées et performantes. Il maîtrise parfaitement les deux CCP du titre professionnel.`;
+            } else if (pourcentage >= 70) {
+                appreciation = "Bien";
+                classe = "bien";
+                texte = `Le candidat obtient un résultat très satisfaisant avec ${pointsObtenus} compétences validées sur ${pointsTotal}. Il démontre une bonne maîtrise des fondamentaux du développement web, tant en front-end qu'en back-end. Il comprend bien les concepts essentiels de HTML5, CSS3, JavaScript, PHP et PDO. Quelques approfondissements seraient bénéfiques sur ${pointsTotal - pointsObtenus} points spécifiques, notamment concernant certains aspects avancés de l'architecture applicative ou de la sécurité. Le candidat possède néanmoins les compétences essentielles pour développer des applications web fonctionnelles et peut progresser vers une expertise complète avec de la pratique.`;
+            } else if (pourcentage >= 50) {
+                appreciation = "Insuffisant";
+                classe = "insuffisant";
+                texte = `Le candidat a validé ${pointsObtenus} compétences sur ${pointsTotal}, ce qui révèle des acquis partiels mais insuffisants pour une validation complète du titre professionnel. Des lacunes importantes sont identifiées sur ${pointsTotal - pointsObtenus} compétences clés, touchant soit le développement front-end (HTML/CSS/JavaScript), soit le développement back-end (PHP/PDO), ou les deux. La compréhension des concepts de sécurité, d'architecture MVC ou de manipulation de bases de données nécessite un renforcement significatif. Des formations complémentaires ciblées et une pratique intensive sur des projets concrets sont fortement recommandées avant une nouvelle présentation.`;
+            } else {
+                appreciation = "Non acquis";
+                classe = "non-acquis";
+                texte = `Avec seulement ${pointsObtenus} compétences validées sur ${pointsTotal}, le candidat ne démontre pas les compétences minimales requises pour l'obtention du titre professionnel de Développeur Web et Web Mobile. ${pointsTotal - pointsObtenus} compétences essentielles restent non maîtrisées, révélant des lacunes fondamentales dans les deux CCP. Les bases du développement front-end (HTML5, CSS3, JavaScript) et/ou back-end (PHP, PDO, SQL) nécessitent une reprise complète. Une formation approfondie incluant de nombreux projets pratiques est indispensable. Le candidat doit consolider ses bases techniques, comprendre les principes de sécurité et d'architecture avant toute mise en situation professionnelle.`;
+            }
+            
+            // Mise à jour de la box d'appréciation
+            const appreciationBox = document.getElementById('appreciationBox');
+            appreciationBox.className = `appreciation-box ${classe}`;
+            document.getElementById('appreciationTitle').textContent = appreciation;
+            document.getElementById('appreciationText').textContent = texte;
+            
+            // Mettre à jour le détail des questions
+            mettreAJourDetailQuestions();
+        }
+        
+        // ========================================
+        // NOUVELLE FONCTION : METTRE À JOUR LE DÉTAIL DES QUESTIONS
+        // ========================================
+        function mettreAJourDetailQuestions() {
+            const acquiredList = document.getElementById('acquiredList');
+            const remainingList = document.getElementById('remainingList');
+            const acquiredCount = document.getElementById('acquiredCount');
+            const remainingCount = document.getElementById('remainingCount');
+            
+            // Réinitialiser les listes
+            acquiredList.innerHTML = '';
+            remainingList.innerHTML = '';
+            
+            // Construire le tableau de toutes les questions avec leurs indices
+            const allQuestions = [];
+            let questionIndex = 0;
+            
+            questionsData.forEach((categoryData) => {
+                categoryData.questions.forEach((question) => {
+                    allQuestions.push({
+                        index: questionIndex,
+                        category: categoryData.category,
+                        text: question,
+                        isChecked: checkedQuestions.has(questionIndex)
+                    });
+                    questionIndex++;
+                });
+            });
+            
+            // Filtrer les questions acquises et non acquises
+            const acquired = allQuestions.filter(q => q.isChecked);
+            const remaining = allQuestions.filter(q => !q.isChecked);
+            
+            // Mettre à jour les compteurs
+            acquiredCount.textContent = acquired.length;
+            remainingCount.textContent = remaining.length;
+            
+            // Remplir la liste des questions acquises
+            if (acquired.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = 'Aucune compétence validée pour le moment';
+                acquiredList.appendChild(li);
+            } else {
+                acquired.forEach(q => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>Q${q.index + 1}</strong> (${q.category}) : ${q.text}`;
+                    acquiredList.appendChild(li);
+                });
+            }
+            
+            // Remplir la liste des questions à acquérir
+            if (remaining.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = 'Toutes les compétences ont été validées ! Félicitations !';
+                remainingList.appendChild(li);
+            } else {
+                remaining.forEach(q => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>Q${q.index + 1}</strong> (${q.category}) : ${q.text}`;
+                    remainingList.appendChild(li);
+                });
+            }
+        }
+        
+        // ========================================
+        // NOUVELLE FONCTION : TOGGLE DETAIL VIEW
+        // ========================================
+        function toggleDetailView() {
+            const detailContent = document.getElementById('detailContent');
+            const toggleText = document.getElementById('toggleDetailText');
+            
+            detailViewOpen = !detailViewOpen;
+            
+            if (detailViewOpen) {
+                detailContent.classList.add('show');
+                toggleText.textContent = 'Masquer le détail des compétences';
+            } else {
+                detailContent.classList.remove('show');
+                toggleText.textContent = 'Afficher le détail des compétences';
+            }
+        }
+        
+        // ========================================
+        // FONCTION : ACTIONS RAPIDES
+        // ========================================
+        function cocherTout() {
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkbox = document.getElementById(`checkbox-${i}`);
+                const questionItem = document.getElementById(`question-${i}`);
+                checkbox.checked = true;
+                checkedQuestions.add(i);
+                questionItem.classList.add('checked');
+            }
+            calculerResultats();
+        }
+        
+        function decocherTout() {
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkbox = document.getElementById(`checkbox-${i}`);
+                const questionItem = document.getElementById(`question-${i}`);
+                checkbox.checked = false;
+                checkedQuestions.delete(i);
+                questionItem.classList.remove('checked');
+            }
+            calculerResultats();
+        }
+        
+        function inverserSelection() {
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkbox = document.getElementById(`checkbox-${i}`);
+                checkbox.checked = !checkbox.checked;
+                toggleQuestion(i);
+            }
+        }
+        
+        // ========================================
+        // FONCTION : METTRE À JOUR LA DATE
+        // ========================================
+        function mettreAJourDate() {
+            const dateInput = document.getElementById('dateEval');
+            const aujourdhui = new Date().toISOString().split('T')[0];
+            dateInput.value = aujourdhui;
+        }
+        
+        // ========================================
+        // FONCTION : RÉINITIALISER
+        // ========================================
+        function reinitialiser() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toute l\'évaluation ?')) {
+                // Réinitialiser les questions
+                for (let i = 0; i < totalQuestions; i++) {
+                    const checkbox = document.getElementById(`checkbox-${i}`);
+                    const questionItem = document.getElementById(`question-${i}`);
+                    if (checkbox) {
+                        checkbox.checked = false;
+                        questionItem.classList.remove('checked');
+                    }
+                }
+                checkedQuestions.clear();
+                
+                // Réinitialiser les champs
+                document.getElementById('jury1').value = '';
+                document.getElementById('jury2').value = '';
+                document.getElementById('jury3').value = '';
+                document.getElementById('candidatNom').value = '';
+                document.getElementById('candidatStructure').value = '';
+                mettreAJourDate();
+                
+                // Recalculer
+                calculerResultats();
+            }
+        }
+        
+        // ========================================
+        // FONCTION : GÉNÉRER PDF (AMÉLIORÉE)
+        // ========================================
+        function genererPDF() {
+            // Vérifier jsPDF
+            if (typeof window.jspdf === 'undefined') {
+                alert('Erreur : La bibliothèque jsPDF n\'est pas chargée. Veuillez vérifier votre connexion Internet.');
+                return;
+            }
+            
+            // Récupérer les informations
+            const jury1 = document.getElementById('jury1').value || 'Non renseigné';
+            const jury2 = document.getElementById('jury2').value || 'Non renseigné';
+            const jury3 = document.getElementById('jury3').value || 'Non renseigné';
+            const dateEval = document.getElementById('dateEval').value || 'Non renseigné';
+            const candidatNom = document.getElementById('candidatNom').value || 'Non renseigné';
+            const candidatStructure = document.getElementById('candidatStructure').value || 'Non renseigné';
+            
+            const pointsObtenus = checkedQuestions.size;
+            const pointsTotal = totalQuestions;
+            const pourcentage = Math.round((pointsObtenus / pointsTotal) * 100);
+            
+            // Déterminer l'appréciation
+            let appreciation, texte;
+            if (pourcentage >= 90) {
+                appreciation = "Excellent";
+                texte = `Le candidat démontre une maîtrise exceptionnelle du développement web avec ${pointsObtenus} compétences validées sur ${pointsTotal}. Il possède une compréhension approfondie du développement front-end (HTML5, CSS3, JavaScript) et back-end (PHP, PDO). Il maîtrise parfaitement les deux CCP du titre professionnel.`;
+            } else if (pourcentage >= 70) {
+                appreciation = "Bien";
+                texte = `Le candidat obtient un résultat très satisfaisant avec ${pointsObtenus} compétences validées sur ${pointsTotal}. Il démontre une bonne maîtrise des fondamentaux du développement web. Quelques approfondissements seraient bénéfiques sur ${pointsTotal - pointsObtenus} points spécifiques.`;
+            } else if (pourcentage >= 50) {
+                appreciation = "Insuffisant";
+                texte = `Le candidat a validé ${pointsObtenus} compétences sur ${pointsTotal}, ce qui révèle des acquis partiels mais insuffisants. Des lacunes importantes sont identifiées sur ${pointsTotal - pointsObtenus} compétences clés. Un renforcement significatif est nécessaire.`;
+            } else {
+                appreciation = "Non acquis";
+                texte = `Avec seulement ${pointsObtenus} compétences validées sur ${pointsTotal}, le candidat ne démontre pas les compétences minimales requises. ${pointsTotal - pointsObtenus} compétences essentielles restent non maîtrisées. Une reprise complète de la formation est indispensable.`;
+            }
+            
+            // Créer le PDF
+            const jsPDF = window.jspdf.jsPDF;
+            const doc = new jsPDF();
+            
+            let y = 20;
+            const pageHeight = 280;
+            const marginLeft = 15;
+            const maxWidth = 180;
+            
+            // ========================================
+            // HEADER
+            // ========================================
+            doc.setFillColor(37, 99, 235);
+            doc.rect(0, 0, 210, 50, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont(undefined, 'bold');
+            doc.text('RAPPORT D\'ÉVALUATION JURY', 105, 18, { align: 'center' });
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+            doc.text('Titre Professionnel - Développeur Web et Web Mobile', 105, 27, { align: 'center' });
+            doc.setFontSize(9);
+            doc.text('CCP1 : Développement Front-end • CCP2 : Développement Back-end PHP/PDO', 105, 34, { align: 'center' });
+            doc.text(`Grille d'évaluation complète - ${totalQuestions} compétences`, 105, 41, { align: 'center' });
+            doc.text(`MODE 83 - Centre de formation - Draguignan`, 105, 47, { align: 'center' });
+            
+            y = 65;
+            doc.setTextColor(0, 0, 0);
+            
+            // ========================================
+            // INFORMATIONS GÉNÉRALES
+            // ========================================
+            doc.setFillColor(249, 250, 251);
+            doc.rect(10, y - 5, 190, 40, 'F');
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Informations générales', marginLeft, y);
+            y += 10;
+            
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Date d'évaluation : ${formatDate(dateEval)}`, marginLeft, y);
+            y += 6;
+            doc.text(`Candidat : ${candidatNom}`, marginLeft, y);
+            y += 6;
+            doc.text(`Centre de formation : ${candidatStructure}`, marginLeft, y);
+            y += 6;
+            doc.text(`Jury : ${jury1}, ${jury2}${jury3 !== 'Non renseigné' ? ', ' + jury3 : ''}`, marginLeft, y);
+            y += 15;
+            
+            // ========================================
+            // RÉSULTATS
+            // ========================================
+            doc.setFillColor(249, 250, 251);
+            doc.rect(10, y - 5, 190, 40, 'F');
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Résultats de l\'évaluation', marginLeft, y);
+            y += 10;
+            
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Compétences validées : ${pointsObtenus} / ${pointsTotal}`, marginLeft, y);
+            y += 7;
+            doc.text(`Taux de réussite : ${pourcentage}%`, marginLeft, y);
+            y += 7;
+            
+            // Barre de progression
+            doc.setFillColor(229, 231, 235);
+            doc.rect(marginLeft, y - 2, 100, 5, 'F');
+            
+            let barColor;
+            if (pourcentage >= 90) barColor = [16, 185, 129];
+            else if (pourcentage >= 70) barColor = [37, 99, 235];
+            else if (pourcentage >= 50) barColor = [245, 158, 11];
+            else barColor = [239, 68, 68];
+            
+            doc.setFillColor(...barColor);
+            doc.rect(marginLeft, y - 2, (pourcentage * 100) / 100, 5, 'F');
+            y += 10;
+            
+            doc.setFont(undefined, 'bold');
+            doc.setFontSize(12);
+            doc.setTextColor(...barColor);
+            doc.text(`Appréciation : ${appreciation}`, marginLeft, y);
+            y += 8;
+            
+            // Texte détaillé de l'appréciation
+            doc.setTextColor(0, 0, 0);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(9);
+            const splitTexte = doc.splitTextToSize(texte, maxWidth);
+            doc.text(splitTexte, marginLeft, y);
+            y += (splitTexte.length * 5) + 15;
+            
+            // ========================================
+            // DÉTAIL DES COMPÉTENCES PAR CATÉGORIE
+            // ========================================
+            if (y > pageHeight - 30) {
+                doc.addPage();
+                y = 20;
+            }
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('Détail des compétences par catégorie', marginLeft, y);
+            y += 10;
+            
+            let questionIndex = 0;
+            
+            questionsData.forEach((categoryData) => {
+                // Vérifier si on doit créer une nouvelle page
+                if (y > pageHeight - 40) {
+                    doc.addPage();
+                    y = 20;
+                }
+                
+                // Catégorie
+                doc.setFillColor(224, 231, 255);
+                doc.rect(10, y - 5, 190, 8, 'F');
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(37, 99, 235);
+                doc.text(`${categoryData.category} [${categoryData.ccp.toUpperCase()}]`, marginLeft, y);
+                doc.setTextColor(0, 0, 0);
+                y += 10;
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                
+                categoryData.questions.forEach((question) => {
+                    // Vérifier si on doit créer une nouvelle page
+                    if (y > pageHeight - 20) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                    
+                    const isChecked = checkedQuestions.has(questionIndex);
+                    const symbol = isChecked ? '✓' : '✗';
+                    const color = isChecked ? [16, 185, 129] : [239, 68, 68];
+                    
+                    doc.setTextColor(...color);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(symbol, marginLeft, y);
+                    
+                    doc.setTextColor(0, 0, 0);
+                    doc.setFont(undefined, 'normal');
+                    
+                    const splitQuestion = doc.splitTextToSize(`Q${questionIndex + 1}: ${question}`, 175);
+                    doc.text(splitQuestion, 22, y);
+                    y += (splitQuestion.length * 5) + 3;
+                    
+                    questionIndex++;
+                });
+                
+                y += 5; // Espace entre catégories
+            });
+            
+            // ========================================
+            // LISTE DES COMPÉTENCES ACQUISES ET À ACQUÉRIR
+            // ========================================
+            doc.addPage();
+            y = 20;
+            
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(0, 0, 0);
+            doc.text('Synthèse détaillée des compétences', marginLeft, y);
+            y += 12;
+            
+            // Compétences acquises
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(16, 185, 129);
+            doc.text(`✓ Compétences acquises (${checkedQuestions.size})`, marginLeft, y);
+            y += 8;
+            
+            doc.setFontSize(9);
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(0, 0, 0);
+            
+            if (checkedQuestions.size === 0) {
+                doc.text('Aucune compétence validée', marginLeft + 5, y);
+                y += 7;
+            } else {
+                const allQuestions = [];
+                let idx = 0;
+                questionsData.forEach((categoryData) => {
+                    categoryData.questions.forEach((question) => {
+                        if (checkedQuestions.has(idx)) {
+                            allQuestions.push({ idx: idx + 1, text: question, cat: categoryData.category });
+                        }
+                        idx++;
+                    });
+                });
+                
+                allQuestions.forEach(q => {
+                    if (y > pageHeight - 15) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                    const splitQ = doc.splitTextToSize(`• Q${q.idx} [${q.cat}]: ${q.text}`, maxWidth - 10);
+                    doc.text(splitQ, marginLeft + 5, y);
+                    y += (splitQ.length * 5) + 2;
+                });
+            }
+            
+            y += 10;
+            
+            // Compétences à acquérir
+            if (y > pageHeight - 30) {
+                doc.addPage();
+                y = 20;
+            }
+            
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(239, 68, 68);
+            doc.text(`✗ Compétences à acquérir (${totalQuestions - checkedQuestions.size})`, marginLeft, y);
+            y += 8;
+            
+            doc.setFontSize(9);
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(0, 0, 0);
+            
+            if (checkedQuestions.size === totalQuestions) {
+                doc.text('Toutes les compétences ont été validées !', marginLeft + 5, y);
+                y += 7;
+            } else {
+                const remainingQuestions = [];
+                let idx = 0;
+                questionsData.forEach((categoryData) => {
+                    categoryData.questions.forEach((question) => {
+                        if (!checkedQuestions.has(idx)) {
+                            remainingQuestions.push({ idx: idx + 1, text: question, cat: categoryData.category });
+                        }
+                        idx++;
+                    });
+                });
+                
+                remainingQuestions.forEach(q => {
+                    if (y > pageHeight - 15) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                    const splitQ = doc.splitTextToSize(`• Q${q.idx} [${q.cat}]: ${q.text}`, maxWidth - 10);
+                    doc.text(splitQ, marginLeft + 5, y);
+                    y += (splitQ.length * 5) + 2;
+                });
+            }
+            
+            // ========================================
+            // FOOTER SUR TOUTES LES PAGES
+            // ========================================
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(128, 128, 128);
+                doc.text(`Page ${i} / ${pageCount}`, 195, 287, { align: 'right' });
+                doc.text(`Document généré automatiquement - MODE 83 - ${new Date().toLocaleDateString('fr-FR')}`, marginLeft, 287);
+            }
+            
+            // ========================================
+            // SAUVEGARDER
+            // ========================================
+            const nomFichier = `Evaluation_DWWM_${candidatNom.replace(/\s+/g, '_')}_${dateEval}.pdf`;
+            doc.save(nomFichier);
+        }
+        
+        // ========================================
+        // FONCTION : FORMATER DATE
+        // ========================================
+        function formatDate(dateString) {
+            if (!dateString || dateString === 'Non renseigné') return dateString;
+            const date = new Date(dateString + 'T00:00:00');
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+
+        
+    // Apparition du bouton après 400px de défilement
+    window.addEventListener('scroll', function () {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 400) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    });
+
+    // Remontée ultra fluide vers le haut
+    document.getElementById('backToTop').addEventListener('click', function () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+
+    </script>
+</body>
+</html>
